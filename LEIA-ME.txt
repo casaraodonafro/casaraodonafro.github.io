@@ -1,0 +1,32 @@
+PÁGINA DE ENTRADA — CASARÃO DONA FRÔ (financeiro)
+=================================================
+
+O que é: uma página simples, com a logo e um botão "Abrir o app", que leva ao app do Apps Script.
+Ela dá um endereço fácil de lembrar e o ícone da logo na tela do celular.
+
+ANTES DE PUBLICAR (1 minuto)
+1. Abra o arquivo index.html no Bloco de Notas.
+2. Ache a linha:   const APP_URL = 'COLE_AQUI_A_URL_DO_APP';
+3. Troque COLE_AQUI_A_URL_DO_APP pelo link do app (o que termina em /exec). Mantenha as aspas.
+4. Salve.
+
+PUBLICAR NO GITHUB PAGES (grátis, sem instalar nada)
+1. Crie uma conta em github.com com um e-mail da casa. Nome de usuário sugerido: casaraodonafro
+   (se estiver ocupado, tente casarao-dona-fro).
+2. Clique em "New repository". Em "Repository name" digite EXATAMENTE:  SEUUSUARIO.github.io
+   (ex.: casaraodonafro.github.io). Deixe como "Public" e clique em "Create repository".
+3. Na página do repositório, clique em "uploading an existing file" (ou Add file > Upload files).
+4. Arraste TODOS os arquivos desta pasta (index.html, manifest.webmanifest e as imagens .png). Clique em "Commit changes".
+5. Aguarde 1 a 2 minutos e abra https://SEUUSUARIO.github.io  — esse é o seu endereço.
+   (Se não abrir: Settings > Pages > "Deploy from a branch" > branch main > pasta / (root) > Save.)
+
+DEPOIS
+- No celular, abra o endereço e toque em "Abrir o app". Faça o login com a conta Google autorizada.
+- Para o ícone da logo: no Android (Chrome) menu ⋮ > Adicionar à tela inicial. No iPhone (Safari) Compartilhar > Adicionar à Tela de Início.
+  Faça isso NESTA página (não dentro do app). Ao tocar no ícone, o app abre direto.
+- QR Code: no Chrome do computador, clique no ícone de compartilhar da barra de endereço > "Criar código QR".
+- Se um dia o link do app mudar (nova implantação), edite a linha APP_URL no index.html pelo próprio GitHub (ícone do lápis).
+
+SEGURANÇA
+- O link do app aparece no código da página, mas ele não é segredo: o app só abre para quem entrar com uma conta Google autorizada.
+- Não coloque chaves de API nem senhas nesses arquivos.

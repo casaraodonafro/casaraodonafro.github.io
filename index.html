@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casarão Dona Frô — Financeiro</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a2616">
+<meta name="apple-mobile-web-app-title" content="Dona Frô">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--cobre:#b8733f;--cobre-esc:#8e522b;--creme:#f6e7cf;--marrom:#3a2616;--marrom-2:#533e29}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font-family:Georgia,"Times New Roman",serif;color:var(--creme);
+    background:radial-gradient(ellipse at 50% 0%,#5a3d27 0%,var(--marrom) 55%,#241810 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-align:center;
+  }
+  .logo{width:min(62vw,260px);height:auto;border-radius:28px;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 2px rgba(246,231,207,.12)}
+  h1{font-size:clamp(24px,6vw,32px);margin:22px 0 4px;letter-spacing:.5px;font-weight:600}
+  .sub{margin:0 0 26px;font-size:15px;opacity:.8;font-style:italic}
+  .abrir{
+    display:inline-block;min-width:min(78vw,300px);padding:16px 28px;border-radius:14px;
+    background:linear-gradient(180deg,var(--cobre),var(--cobre-esc));color:#fff;text-decoration:none;
+    font:600 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);
+  }
+  .abrir:active{transform:translateY(1px)}
+  .abrir[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  #aviso{display:none;margin-top:16px;max-width:340px;font:14px system-ui,sans-serif;background:rgba(192,57,43,.25);border:1px solid rgba(255,255,255,.25);padding:10px 12px;border-radius:10px}
+  details{margin-top:30px;max-width:340px;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:left;background:rgba(0,0,0,.22);border-radius:12px;padding:10px 14px}
+  summary{cursor:pointer;font-weight:600;color:var(--creme)}
+  details p{margin:8px 0 2px}
+  details b{color:#ffd9a8}
+  footer{margin-top:26px;font:12px system-ui,sans-serif;opacity:.55}
+</style>
+</head>
+<body>
+  <img class="logo" src="logo.png" alt="Casarão Dona Frô — Sabores do Coração" width="260" height="260">
+  <h1>Financeiro</h1>
+  <p class="sub">Casarão Dona Frô · Sabores do coração</p>
+
+  <a id="abrir" class="abrir" href="#" aria-disabled="true">Abrir o app</a>
+  <div id="aviso">Falta configurar o endereço do app. Abra o arquivo <b>index.html</b> e cole o link na linha <b>APP_URL</b> (veja o LEIA-ME).</div>
+
+  <details>
+    <summary>📱 Colocar o ícone na tela do celular</summary>
+    <p><b>Android (Chrome):</b> toque nos três pontinhos ⋮ e escolha <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).</p>
+    <p><b>iPhone (Safari):</b> toque no botão de compartilhar e escolha <b>Adicionar à Tela de Início</b>.</p>
+    <p>Faça isso <b>nesta página</b>, e não dentro do app, para o ícone ficar com a logo. Depois, é só tocar no ícone: ele abre o app direto.</p>
+  </details>
+
+  <footer>Acesso somente para a equipe autorizada · login com conta Google</footer>
+
+<script>
+  // COLE AQUI o link do app (termina em /exec). Ex.: https://script.google.com/macros/s/AKfy.../exec
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbzmm9nFe8TVa9RSLexUCiIQWB-6w2xBoYZyBOLeCO3maK-q22CZQC4Nw97ZqM_oCOhpkw/exec';
+
+  const ok = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/(exec|dev)(\?.*)?$/.test(APP_URL);
+  const botao = document.getElementById('abrir');
+
+  if (ok) {
+    botao.href = APP_URL;
+    botao.removeAttribute('aria-disabled');
+    // Aberto pelo ícone da tela inicial: vai direto para o app (use ?ajuda para ver esta página)
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (standalone && !new URLSearchParams(location.search).has('ajuda')) location.replace(APP_URL);
+  } else {
+    document.getElementById('aviso').style.display = 'block';
+  }
+</script>
+</body>
+</html>
